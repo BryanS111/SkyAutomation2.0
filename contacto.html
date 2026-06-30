@@ -11,62 +11,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/pages/contacto.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
-    <style>
-        body { font-family: 'Lato', sans-serif; }
-        h1, h2, h3, h4 { font-family: 'Barlow Condensed', sans-serif; }
-
-        .mobile-back-container {
-            background-color: #0A2342;
-            padding: 10px 0;
-            text-align: center;
-        }
-        .btn-volver {
-            font-family: 'Lato', sans-serif;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: var(--accent-cyan) !important;
-            text-decoration: none;
-        }
-        .btn-volver:hover { color: #ffffff !important; }
-
-        .cnt-intro {
-            padding: 52px 0 40px;
-            background-color: #ffffff;
-            border-bottom: 2px solid #dde3ec;
-        }
-        .cnt-intro__label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'Lato', sans-serif;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--accent-cyan);
-            margin-bottom: 0.8rem;
-        }
-        .cnt-intro__label::before {
-            content: '';
-            width: 24px;
-            height: 2px;
-            background: var(--accent-cyan);
-        }
-        .cnt-intro h1 {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: clamp(2.4rem, 5vw, 3.8rem);
-            font-weight: 800;
-            color: #0A2342;
-            text-transform: uppercase;
-            line-height: 1.05;
-        }
-    </style>
 </head>
 <body class="corporate-body">
 
@@ -227,12 +176,6 @@
         </div>
     </footer>
 
-    <script>
-        document.getElementById('mobile-menu').addEventListener('click', () => {
-            document.getElementById('nav-list').classList.toggle('active');
-        });
-    </script>
-
     <script src="js/email.js"></script>
 
     <div id="toast-container"></div>
@@ -241,25 +184,7 @@
         <img src="assets/transicion/_logo_sky.webp" alt="Logo Empresa" class="loader-logo">
     </div>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const loader = document.getElementById('loader-transition');
-            const links = document.querySelectorAll('a[href]');
-            links.forEach(link => {
-                link.addEventListener('click', function(e) {
-                    const targetUrl = this.href;
-                    if (this.hostname === window.location.hostname && this.target !== "_blank" && !targetUrl.includes('#')) {
-                        e.preventDefault();
-                        loader.classList.remove('loader-hidden');
-                        loader.classList.add('loader-visible');
-                        setTimeout(function() {
-                            window.location.href = targetUrl;
-                        }, 1000);
-                    }
-                });
-            });
-        });
-    </script>
+    <script src="js/site-common.js"></script>
 
 </body>
 </html>

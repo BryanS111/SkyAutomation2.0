@@ -5,6 +5,7 @@
 const PUBLIC_KEY = "vi69N1wbK-k5D6Khl";   // Ej: "user_aBc123..."
 const SERVICE_ID = "service_6ru6bqh";   // Ej: "service_z3x9..."
 const TEMPLATE_ID = "template_v5f35js"; // Ej: "template_a1b..."
+
 /* --- FUNCIÓN PARA MOSTRAR NOTIFICACIONES (TOAST) --- */
 function showToast(message, type = 'success') {
     const container = document.getElementById('toast-container');
