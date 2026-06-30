@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Catálogo de Íconos · Specs de Proyectos</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --bg:#0f1115;
+    --panel:#171a21;
+    --panel-2:#1f232c;
+    --border:#2a2f3a;
+    --text:#e7e9ee;
+    --muted:#8b93a3;
+    --accent:#3aa0ff;
+    --accent-soft:rgba(58,160,255,.12);
+    --ok:#2ecc71;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
+    padding:32px 20px 80px;
+  }
+  .wrap{max-width:1000px;margin:0 auto;}
+  header{margin-bottom:28px;}
+  header h1{
+    font-size:1.6rem;
+    margin:0 0 6px;
+    letter-spacing:.2px;
+  }
+  header p{
+    color:var(--muted);
+    margin:0;
+    font-size:.92rem;
+    line-height:1.5;
+  }
+  .toolbar{
+    margin:22px 0 18px;
+    display:flex;
+    gap:10px;
+    align-items:center;
+  }
+  .toolbar input{
+    flex:1;
+    background:var(--panel);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:11px 14px;
+    border-radius:var(--radius);
+    font-size:.95rem;
+    outline:none;
+  }
+  .toolbar input:focus{border-color:var(--accent);}
+  .toolbar .count{
+    color:var(--muted);
+    font-size:.85rem;
+    white-space:nowrap;
+  }
+  .category{
+    margin-top:30px;
+  }
+  .category h2{
+    font-size:.78rem;
+    text-transform:uppercase;
+    letter-spacing:1.2px;
+    color:var(--accent);
+    margin:0 0 10px;
+    padding-left:2px;
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  thead th{
+    text-align:left;
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.6px;
+    color:var(--muted);
+    padding:10px 16px;
+    background:var(--panel-2);
+    border-bottom:1px solid var(--border);
+  }
+  tbody tr{
+    border-bottom:1px solid var(--border);
+    transition:background .15s;
+  }
+  tbody tr:last-child{border-bottom:none;}
+  tbody tr:hover{background:var(--panel-2);}
+  td{
+    padding:11px 16px;
+    font-size:.9rem;
+    vertical-align:middle;
+  }
+  td.icon-cell{
+    width:54px;
+    text-align:center;
+    font-size:1.25rem;
+    color:var(--accent);
+  }
+  td.name-cell{
+    width:34%;
+    color:var(--text);
+  }
+  code{
+    background:var(--accent-soft);
+    color:var(--accent);
+    padding:4px 8px;
+    border-radius:6px;
+    font-family:'Consolas','Courier New',monospace;
+    font-size:.82rem;
+  }
+  .copy-btn{
+    margin-left:8px;
+    background:transparent;
+    border:1px solid var(--border);
+    color:var(--muted);
+    border-radius:6px;
+    padding:4px 8px;
+    font-size:.75rem;
+    cursor:pointer;
+    transition:.15s;
+  }
+  .copy-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .copy-btn.copied{border-color:var(--ok);color:var(--ok);}
+  .hidden-row{display:none;}
+  footer{
+    margin-top:40px;
+    color:var(--muted);
+    font-size:.8rem;
+    text-align:center;
+  }
+  footer a{color:var(--accent);text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1><i class="fas fa-icons"></i> Catálogo de Íconos — Specs de Proyectos</h1>
+    <p>Referencia visual para elegir junto al cliente el ícono de cada tecnología/equipo. Copiá la clase y pegala en el HTML así:<br>
+    <code>&lt;span class="prj-card__spec"&gt;&lt;i class="fas fa-microchip"&gt;&lt;/i&gt; Nombre&lt;/span&gt;</code></p>
+  </header>
+
+  <div class="toolbar">
+    <input type="text" id="search" placeholder="Buscar tecnología (ej: sensor, motor, red)...">
+    <span class="count" id="count"></span>
+  </div>
+
+  <!-- ===================== CONTROL Y AUTOMATIZACIÓN ===================== -->
+  <div class="category" data-cat>
+    <h2>Control y Automatización</h2>
+    <table>
+      <thead><tr><th>Ícono</th><th>Tecnología</th><th>Clase a usar</th></tr></thead>
+      <tbody>
+        <tr data-row><td class="icon-cell"><i class="fas fa-microchip"></i></td><td class="name-cell">PLC / Controlador</td><td><code>fas fa-microchip</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-desktop"></i></td><td class="name-cell">HMI / Panel Táctil</td><td><code>fas fa-desktop</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-satellite-dish"></i></td><td class="name-cell">SCADA</td><td><code>fas fa-satellite-dish</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-chart-line"></i></td><td class="name-cell">Control PID / Lazos de Control</td><td><code>fas fa-chart-line</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-robot"></i></td><td class="name-cell">Robótica</td><td><code>fas fa-robot</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-video"></i></td><td class="name-cell">Visión Artificial / Cámaras</td><td><code>fas fa-video</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-sliders-h"></i></td><td class="name-cell">Variador de Frecuencia (VFD)</td><td><code>fas fa-sliders-h</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===================== ELÉCTRICO ===================== -->
+  <div class="category" data-cat>
+    <h2>Eléctrico</h2>
+    <table>
+      <tbody>
+        <tr data-row><td class="icon-cell"><i class="fas fa-bolt"></i></td><td class="name-cell">Distribución de Potencia</td><td><code>fas fa-bolt</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-server"></i></td><td class="name-cell">Tableros / CCM</td><td><code>fas fa-server</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-plug"></i></td><td class="name-cell">Cableado / Conexiones</td><td><code>fas fa-plug</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-shield-alt"></i></td><td class="name-cell">Seguridad Eléctrica</td><td><code>fas fa-shield-alt</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-charging-station"></i></td><td class="name-cell">Generadores / Respaldo</td><td><code>fas fa-charging-station</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-solar-panel"></i></td><td class="name-cell">Energía Solar</td><td><code>fas fa-solar-panel</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-lightbulb"></i></td><td class="name-cell">Iluminación Industrial</td><td><code>fas fa-lightbulb</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-cog"></i></td><td class="name-cell">Motores Eléctricos</td><td><code>fas fa-cog</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-cogs"></i></td><td class="name-cell">Servomotores</td><td><code>fas fa-cogs</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===================== INSTRUMENTACIÓN Y PROCESO ===================== -->
+  <div class="category" data-cat>
+    <h2>Instrumentación y Proceso</h2>
+    <table>
+      <tbody>
+        <tr data-row><td class="icon-cell"><i class="fas fa-tools"></i></td><td class="name-cell">Instrumentación General</td><td><code>fas fa-tools</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-thermometer-half"></i></td><td class="name-cell">Sensores de Temperatura</td><td><code>fas fa-thermometer-half</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-tint"></i></td><td class="name-cell">Sensores Analógicos / Nivel</td><td><code>fas fa-tint</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-faucet"></i></td><td class="name-cell">Válvulas</td><td><code>fas fa-faucet</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-water"></i></td><td class="name-cell">Bombas / Sistemas Hidráulicos</td><td><code>fas fa-water</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-fire"></i></td><td class="name-cell">Quemadores / Combustión</td><td><code>fas fa-fire</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-compress-arrows-alt"></i></td><td class="name-cell">Sistemas Neumáticos / Presión</td><td><code>fas fa-compress-arrows-alt</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-snowflake"></i></td><td class="name-cell">Climatización / Refrigeración</td><td><code>fas fa-snowflake</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===================== REDES Y DATOS ===================== -->
+  <div class="category" data-cat>
+    <h2>Redes y Datos</h2>
+    <table>
+      <tbody>
+        <tr data-row><td class="icon-cell"><i class="fas fa-wifi"></i></td><td class="name-cell">Telemetría IoT</td><td><code>fas fa-wifi</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-project-diagram"></i></td><td class="name-cell">Redes Industriales</td><td><code>fas fa-project-diagram</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-exchange-alt"></i></td><td class="name-cell">Comunicación (Modbus / Profibus)</td><td><code>fas fa-exchange-alt</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-database"></i></td><td class="name-cell">Historian Server / Base de Datos</td><td><code>fas fa-database</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-cloud"></i></td><td class="name-cell">Monitoreo en la Nube</td><td><code>fas fa-cloud</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===================== DOCUMENTACIÓN Y SERVICIO ===================== -->
+  <div class="category" data-cat>
+    <h2>Documentación y Servicio</h2>
+    <table>
+      <tbody>
+        <tr data-row><td class="icon-cell"><i class="fas fa-drafting-compass"></i></td><td class="name-cell">Planos EPLAN / Diseño</td><td><code>fas fa-drafting-compass</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-wrench"></i></td><td class="name-cell">Mantenimiento Preventivo</td><td><code>fas fa-wrench</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-certificate"></i></td><td class="name-cell">Certificación / Normativa</td><td><code>fas fa-certificate</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-warehouse"></i></td><td class="name-cell">Almacenamiento / Bodega</td><td><code>fas fa-warehouse</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-file-alt"></i></td><td class="name-cell">Reportes / Documentación Técnica</td><td><code>fas fa-file-alt</code></td></tr>
+        <tr data-row><td class="icon-cell"><i class="fas fa-graduation-cap"></i></td><td class="name-cell">Capacitación al Personal</td><td><code>fas fa-graduation-cap</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    Hacé clic en cualquier celda de código para copiarla automáticamente al portapapeles.
+  </footer>
+</div>
+
+<script>
+  // Copiar al portapapeles al hacer click en cualquier <code>
+  document.querySelectorAll('code').forEach(el=>{
+    el.style.cursor='pointer';
+    el.title='Clic para copiar';
+    el.addEventListener('click', ()=>{
+      navigator.clipboard.writeText(el.textContent.trim()).then(()=>{
+        const original = el.style.background;
+        el.style.background = 'rgba(46,204,113,.25)';
+        el.style.color = '#2ecc71';
+        setTimeout(()=>{
+          el.style.background = '';
+          el.style.color = '';
+        }, 600);
+      });
+    });
+  });
+
+  // Buscador en vivo
+  const search = document.getElementById('search');
+  const rows = document.querySelectorAll('tr[data-row]');
+  const cats = document.querySelectorAll('[data-cat]');
+  const countEl = document.getElementById('count');
+
+  function applyFilter(){
+    const q = search.value.trim().toLowerCase();
+    let visible = 0;
+    rows.forEach(row=>{
+      const text = row.children[1].textContent.toLowerCase();
+      const codeText = row.children[2].textContent.toLowerCase();
+      const match = text.includes(q) || codeText.includes(q);
+      row.classList.toggle('hidden-row', !match);
+      if(match) visible++;
+    });
+    cats.forEach(cat=>{
+      const anyVisible = [...cat.querySelectorAll('tr[data-row]')].some(r=>!r.classList.contains('hidden-row'));
+      cat.style.display = anyVisible ? '' : 'none';
+    });
+    countEl.textContent = q ? `${visible} resultado(s)` : `${rows.length} íconos disponibles`;
+  }
+
+  search.addEventListener('input', applyFilter);
+  applyFilter();
+</script>
+
+</body>
+</html>
